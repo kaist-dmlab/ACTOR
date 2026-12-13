@@ -34,7 +34,7 @@ The CLIP weights (RN50, ViT-B/16) are downloaded automatically to `~/.cache/clip
 
 ## Data
 
-Follow [docs/DATASETS.md](docs/DATASETS.md) (the CoOp/TDA layout) and put every dataset
+Follow [DATASETS.md](DATASETS.md) (the CoOp/TDA layout) and put every dataset
 under one root, e.g. `$DATA`:
 
 ```
@@ -80,11 +80,8 @@ Useful options:
 | `--ctpt`, `--lambda-term` | `run_tpt.py` | C-TPT and its weight |
 | `--ctx-init`, `--lr`, `--n-views` | `run_tpt.py` | TPT initial context, learning rate and number of views |
 
-### Tables 1 and 2
 
-Every cell of Tables 1 and 2 is one (runner, backbone, dataset) run with seeds 1, 2 and 3.
-The defaults of the runners are the settings of the tables (see below). The only extra
-flag is `--gpu-aug` for the training-free runner with ViT-B/16 on ImageNet (`I`).
+### Example
 
 ```bash
 OOD="I A V R S"
