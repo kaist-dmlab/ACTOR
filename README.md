@@ -103,25 +103,6 @@ done
 The runs are independent, so they can be spread over several GPUs with
 `CUDA_VISIBLE_DEVICES`. We ran them with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`.
 
-### Settings
-
-| | |
-|---|---|
-| ACTOR | `tau_u=0.2` (entropy / log2 C), `tau_r=0.85`, 2 retrieved neighbours, warm-up `N=5`, budget 10% of the stream, latency 1, fallback top-5 |
-| Seeds | 1, 2, 3 |
-| Views (Zero-shot, TDA-dagger, TDA) | ImageNet-A/V/R/S: original view + 63 AugMix views, averaged over the 10% most confident views; other datasets: one centre-cropped view. ViT-B/16 on ImageNet: original view + 63 GPU crop/flip views (`--gpu-aug`), the original view for Zero-shot |
-| Zero-shot / TDA-dagger | unified template `"a photo of {}"` |
-| TDA | per-dataset templates and cache hyper-parameters of TDA ([configs/tda](configs/tda)) |
-| TPT | one AdamW step (lr 5e-3) on the 10% most confident of 63 AugMix views + the original view; initial context `"a photo of a"` (`"a photo of"` for RN50 on the cross-domain datasets) |
-| C-TPT | TPT loss - lambda * ATFD; lambda = 20 on ImageNet and its variants, 50 on the cross-domain datasets |
-| ACTOR features | Zero-shot / TDA: CLIP image feature of the (averaged) view; TPT / C-TPT: mean feature of the selected confident views |
-
-Implementation notes:
-- The text encoder of TPT / C-TPT runs only up to the longest prompt and uses gradient
-  checkpointing for 1000-class prompts. Both save time and memory. CLIP's text transformer
-  is causal, so the output is the same as with the full 77-token pass.
-- The random views of sample *i* are seeded by (seed, *i*), so results do not depend on the
-  number of data-loader workers (`TDA_NUM_WORKERS`, default 16).
 
 ## Code structure
 
